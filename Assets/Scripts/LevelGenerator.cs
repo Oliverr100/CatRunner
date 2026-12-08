@@ -12,18 +12,57 @@ public class LevelGenerator : MonoBehaviour
     [Tooltip("POLISH: chunks further than this behind the player are destroyed. Keeps memory and physics cost flat (important for WebGL).")]
     public float despawnDistance = 120f;
 
+    [Header("Level variety (polish)")]
+    [Tooltip("POLISH: other chunk designs. Each new chunk is picked at random from Level Chunk Prefab + these, never the same one twice in a row. Leave empty to always use Level Chunk Prefab.")]
+    public GameObject[] chunkVariants;
+
+    [Tooltip("POLISH: how many chunks at the start always use Level Chunk Prefab, so every run begins the same, familiar way.")]
+    public int familiarStartChunks = 1;
+
     private float nextSpawnX;
     private readonly List<GameObject> spawnedChunks = new List<GameObject>();
+    private readonly List<GameObject> pool = new List<GameObject>();
+    private GameObject lastPicked;
+    private int spawnedCount;
 
     void Start()
     {
+        // POLISH: the main chunk plus every variant that is actually assigned
+        pool.Clear();
+        if (levelChunkPrefab != null) pool.Add(levelChunkPrefab);
+        if (chunkVariants != null)
+        {
+            foreach (var v in chunkVariants)
+            {
+                if (v != null && !pool.Contains(v)) pool.Add(v);
+            }
+        }
+
         nextSpawnX = chunkWidth;
         ChunkLoader();
     }
 
+    // POLISH: random chunk, but never the same design twice in a row
+    GameObject PickChunk()
+    {
+        if (pool.Count <= 1 || spawnedCount < familiarStartChunks) return levelChunkPrefab;
+
+        GameObject pick;
+        int guard = 0;
+        do
+        {
+            pick = pool[Random.Range(0, pool.Count)];
+        }
+        while (pick == lastPicked && ++guard < 10);
+        return pick;
+    }
+
     void ChunkLoader()
     {
-        spawnedChunks.Add(Instantiate(levelChunkPrefab, new Vector3(nextSpawnX, 0, 0), Quaternion.identity));
+        GameObject prefab = PickChunk();
+        spawnedChunks.Add(Instantiate(prefab, new Vector3(nextSpawnX, 0, 0), Quaternion.identity));
+        lastPicked = prefab;
+        spawnedCount++;
 
         nextSpawnX += chunkWidth;
     }

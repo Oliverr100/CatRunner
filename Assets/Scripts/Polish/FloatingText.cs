@@ -11,6 +11,7 @@ public class FloatingText : MonoBehaviour
     private float t, life, rise, baseScale;
     private Vector3 start;
     private Color color;
+    private float sizeScale = 1f;
 
     public static FloatingText Create(Transform parent)
     {
@@ -24,7 +25,16 @@ public class FloatingText : MonoBehaviour
         ft.tmp.sortingOrder = 100;
         // Dark outline keeps the text readable on the bright sky. It lives in a material asset
         // (Resources/PolishTextOutline) so the outline shader variant is included in WebGL builds.
-        var outlined = Resources.Load<Material>("PolishTextOutline");
+        // POLISH (new UI): use the UI's pixel font (Resources/PolishUiFont) when it exists, so "+1" and
+        // "NEW BEST!" match the menus. Otherwise keep the default font with its outline material.
+        var uiFont = Resources.Load<TMP_FontAsset>("PolishUiFont");
+        var outlined = Resources.Load<Material>(uiFont != null ? "PolishUiFontOutline" : "PolishTextOutline");
+        if (uiFont != null)
+        {
+            ft.tmp.font = uiFont;
+            ft.tmp.fontStyle = FontStyles.Normal;
+            ft.sizeScale = 1.3f;
+        }
         if (outlined != null) ft.tmp.fontSharedMaterial = outlined;
         go.SetActive(false);
         return ft;
@@ -35,7 +45,7 @@ public class FloatingText : MonoBehaviour
     public void Play(string text, Vector3 worldPos, Color c, float size, float riseHeight, float lifetime)
     {
         tmp.text = text;
-        tmp.fontSize = size;
+        tmp.fontSize = size * sizeScale;
         color = c;
         tmp.color = c;
         start = worldPos;

@@ -1,0 +1,30 @@
+Cat Runner - polish credits
+===========================
+
+Sound effects in Assets/Polish/Resources/PolishAudio
+----------------------------------------------------
+Made from sound effects by Kenney (www.kenney.nl), CC0 1.0 (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source files, from Kenney's official starter kits on GitHub (github.com/KenneyNL):
+  land.wav     land.ogg + fall.ogg      (Starter Kit 3D Platformer)
+  step.wav     walking.ogg, one step     (Starter Kit 3D Platformer)
+  hit.wav      impact.ogg                (Starter Kit Racing)
+               + enemy_hurt.ogg          (Starter Kit FPS)
+  click.wav    placement-b.ogg           (Starter Kit City Builder)
+  hover.wav    toggle.ogg                (Starter Kit City Builder)
+  alert.wav    coin.ogg, two pitched blips          (Starter Kit 3D Platformer)
+  newbest.wav  coin.ogg as a C-E-G-C arpeggio + echo (Starter Kit 3D Platformer)
+
+The files were trimmed, mixed and loudness-matched; no other changes.
+The leaf rustle and the water splash are still generated in code (ProceduralSfx.cs).
+
+Moving sky: the Sunny Land "back.png" sky that the game already used, now repeated and drifting
+(Assets/Sunny Land Collection Files).
+
+UI (8 Dec 2026 redesign)
+------------------------
+Font: "Jersey 15" by Sarah Cadigan-Fried, SIL Open Font License 1.1
+      (Assets/Polish/UI/Fonts/OFL.txt), from Google Fonts.
+UI pieces in Assets/Polish/UI/CatRunnerUI.png: cut from the CatUIFree kit already in the project
+(Assets/CatUIFree); the panels are its buttons with the icon painted out so they can be stretched.

@@ -2,39 +2,48 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Small placeholder sound effects that are generated in code, so the polish works
-/// without importing any audio files. Every effect is a simple synthesised waveform.
-/// Swap them for real recordings any time by playing your own AudioClips instead
-/// (SfxPlayer.Play(yourClip)).
+/// The polish sound effects. Each one first looks for a real audio file in
+/// Assets/Polish/Resources/PolishAudio (e.g. "land.wav"). Those files are CC0 sounds from
+/// Kenney's starter kits (see Assets/Polish/CREDITS.txt). If a file is missing, the sound falls back
+/// to a small waveform generated in code, so the game never goes silent.
+/// To change a sound, replace the file with another one of the same name.
 /// </summary>
 public static class ProceduralSfx
 {
     private const int SampleRate = 44100;
+    private const string AudioFolder = "PolishAudio/";
 
     private static AudioClip _land, _click, _hover, _hit, _newBest, _alert, _step, _rustle, _fall, _pop, _splash;
 
     /// <summary>Soft thump when the cat lands.</summary>
-    public static AudioClip Land => _land != null ? _land : (_land = Make("sfx_land", 0.16f, Sweep(160f, 55f, 7f, 0.25f, 1)));
+    public static AudioClip Land => _land != null ? _land : (_land = Get("land", () => Make("sfx_land", 0.16f, Sweep(160f, 55f, 7f, 0.25f, 1))));
     /// <summary>UI button click.</summary>
-    public static AudioClip Click => _click != null ? _click : (_click = Make("sfx_click", 0.07f, Sweep(900f, 620f, 9f, 0f, 2)));
+    public static AudioClip Click => _click != null ? _click : (_click = Get("click", () => Make("sfx_click", 0.07f, Sweep(900f, 620f, 9f, 0f, 2))));
     /// <summary>UI button hover tick.</summary>
-    public static AudioClip Hover => _hover != null ? _hover : (_hover = Make("sfx_hover", 0.05f, Sweep(1100f, 1300f, 8f, 0f, 3)));
-    /// <summary>Crunchy impact when the cat gets hit.</summary>
-    public static AudioClip Hit => _hit != null ? _hit : (_hit = Make("sfx_hit", 0.30f, Sweep(220f, 50f, 6f, 0.85f, 4)));
+    public static AudioClip Hover => _hover != null ? _hover : (_hover = Get("hover", () => Make("sfx_hover", 0.05f, Sweep(1100f, 1300f, 8f, 0f, 3))));
+    /// <summary>Heavy impact when the cat gets hit.</summary>
+    public static AudioClip Hit => _hit != null ? _hit : (_hit = Get("hit", () => Make("sfx_hit", 0.30f, Sweep(220f, 50f, 6f, 0.85f, 4))));
     /// <summary>Rising blip (Game Over panel pop-in).</summary>
-    public static AudioClip Pop => _pop != null ? _pop : (_pop = Make("sfx_pop", 0.12f, Sweep(420f, 840f, 8f, 0f, 5)));
-    /// <summary>Two-tone beep ("!" above an enemy).</summary>
-    public static AudioClip Alert => _alert != null ? _alert : (_alert = Make("sfx_alert", 0.22f, Beeps()));
-    /// <summary>Happy arpeggio for a new best score.</summary>
-    public static AudioClip NewBest => _newBest != null ? _newBest : (_newBest = Make("sfx_newbest", 0.75f, Arpeggio(new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.1f)));
-    /// <summary>Tiny footstep tick.</summary>
-    public static AudioClip Step => _step != null ? _step : (_step = Make("sfx_step", 0.05f, NoiseBurst(9f, 0.25f, 7, 2.6f, false)));
-    /// <summary>Leaves rustling.</summary>
-    public static AudioClip Rustle => _rustle != null ? _rustle : (_rustle = Make("sfx_rustle", 0.28f, NoiseBurst(2.5f, 0.35f, 8, 1.1f, true)));
-    /// <summary>Water splash (pit death).</summary>
-    public static AudioClip Splash => _splash != null ? _splash : (_splash = Make("sfx_splash", 0.5f, NoiseBurst(3.5f, 0.45f, 9, 2.2f, false)));
-    /// <summary>Falling whistle (pit death).</summary>
-    public static AudioClip Fall => _fall != null ? _fall : (_fall = Make("sfx_fall", 0.6f, Sweep(720f, 110f, 3.5f, 0.05f, 6)));
+    public static AudioClip Pop => _pop != null ? _pop : (_pop = Get("pop", () => Make("sfx_pop", 0.12f, Sweep(420f, 840f, 8f, 0f, 5))));
+    /// <summary>Two quick blips ("!" above an enemy).</summary>
+    public static AudioClip Alert => _alert != null ? _alert : (_alert = Get("alert", () => Make("sfx_alert", 0.22f, Beeps())));
+    /// <summary>Happy rising jingle for a new best score.</summary>
+    public static AudioClip NewBest => _newBest != null ? _newBest : (_newBest = Get("newbest", () => Make("sfx_newbest", 0.75f, Arpeggio(new[] { 523.25f, 659.25f, 783.99f, 1046.5f }, 0.1f))));
+    /// <summary>Tiny footstep.</summary>
+    public static AudioClip Step => _step != null ? _step : (_step = Get("step", () => Make("sfx_step", 0.05f, NoiseBurst(9f, 0.25f, 7, 2.6f, false))));
+    /// <summary>Leaves rustling (no audio file yet: generated).</summary>
+    public static AudioClip Rustle => _rustle != null ? _rustle : (_rustle = Get("rustle", () => Make("sfx_rustle", 0.28f, NoiseBurst(2.5f, 0.35f, 8, 1.1f, true))));
+    /// <summary>Water splash, pit death (no audio file yet: generated).</summary>
+    public static AudioClip Splash => _splash != null ? _splash : (_splash = Get("splash", () => Make("sfx_splash", 0.5f, NoiseBurst(3.5f, 0.45f, 9, 2.2f, false))));
+    /// <summary>Falling whistle (not used at the moment).</summary>
+    public static AudioClip Fall => _fall != null ? _fall : (_fall = Get("fall", () => Make("sfx_fall", 0.6f, Sweep(720f, 110f, 3.5f, 0.05f, 6))));
+
+    /// <summary>The audio file Resources/PolishAudio/[name], or the generated fallback if there is none.</summary>
+    private static AudioClip Get(string fileName, Func<AudioClip> fallback)
+    {
+        AudioClip clip = Resources.Load<AudioClip>(AudioFolder + fileName);
+        return clip != null ? clip : fallback();
+    }
 
     // ------------------------------------------------------------------ generators
 

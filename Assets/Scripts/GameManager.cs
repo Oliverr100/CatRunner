@@ -15,6 +15,10 @@ public class GameManager : MonoBehaviour
     public int highScore = 0;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI highScoreText;
+    [Tooltip("POLISH: how the score is written. {0} = the number. The new UI shows only the number.")]
+    public string scoreFormat = "SCORE : {0}";
+    [Tooltip("POLISH: how the best score is written. {0} = the number.")]
+    public string bestFormat = "BEST : {0}";
 
     [Header("Difficulty Settings")]
     public float difficultyMultiplier = 1f;
@@ -32,6 +36,8 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI finalScoreText;
     [Tooltip("The big 'Game Over!' text of the Nova panel. It now also shows your score and best score.")]
     public Nova.TextBlock gameOverTitle;
+    [Tooltip("POLISH (new UI): the cute Game Over card. When set, it is shown instead of the old Nova panel.")]
+    public CatGameOverUI gameOverCard;
     private bool isGameOver = false;
 
     [Header("Game Over Feel (polish)")]
@@ -128,12 +134,12 @@ public class GameManager : MonoBehaviour
     {
         if (scoreText != null)
         {
-            scoreText.text = "SCORE : " + score.ToString();
+            scoreText.text = string.Format(scoreFormat, score);
         }
 
         if (highScoreText != null)
         {
-            highScoreText.text = "BEST : " + highScore.ToString();
+            highScoreText.text = string.Format(bestFormat, highScore);
         }
     }
 
@@ -166,6 +172,14 @@ public class GameManager : MonoBehaviour
     {
         string best = highScore.ToString();
         bool newBest = score > startHighScore && score > 0;
+
+        // POLISH (new UI): the cute Game Over card replaces the old Nova panel when it is assigned
+        if (gameOverCard != null)
+        {
+            gameOverCard.Show(score, highScore, newBest);
+            if (newBest) SfxPlayer.Play(ProceduralSfx.NewBest, 0.8f);
+            return;
+        }
 
         if (gameOverTitle != null)
         {
