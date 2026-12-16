@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c1bb3301fa6733419e9e6572756ef5f, type: 3}
+  m_Name: CRFinalKit
+  m_EditorClassIdentifier: 
+  on: 1
+  font: {fileID: 11400000, guid: ced86592197b5ac4ba1d074b0ad6e086, type: 2}
+  outline: {fileID: 2100000, guid: dd38efe10b025b34e8e4befaf22c3166, type: 2}
+  pinkOutline: {fileID: 2100000, guid: 2c5679b40a6eb0949a634564ae3641a3, type: 2}
+  panelCream: {fileID: -3816503067671734678, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  panelPink: {fileID: 686139901180150023, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  panelTan: {fileID: -3705724598218342106, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  panelBeige: {fileID: -7886545139004455693, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  iconPlay: {fileID: -5777450954618929992, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  iconX: {fileID: 4996160108645632761, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  iconPaw: {fileID: -5071387658405534183, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  iconCatface: {fileID: -2416063900875230470, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  catSleeping: {fileID: 4993009963498557937, guid: 021672c6798287740b506530e391d8c9, type: 3}
+  coin: {fileID: 27082099, guid: 1e47fc17f20bb104ea21a472e43f727f, type: 3}
+  paws:
+  - {fileID: 456254448901812366, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  - {fileID: -3761914773520231037, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  - {fileID: 8884670827858399466, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  - {fileID: 678416165676114446, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  - {fileID: 3864347386142959861, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  pawKnob: {fileID: 4087989440698272812, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tilePause: {fileID: 4957689470303329593, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileGear: {fileID: -1215363703953897718, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileRestart: {fileID: -6722947855246511926, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileHome: {fileID: 178152532272628247, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileMusic: {fileID: -7212116111597783985, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileSound: {fileID: -7797648374105736739, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileShake: {fileID: -6648486195013237371, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileThree: {fileID: -1379181609643612779, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileEye: {fileID: -7458433394674988212, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  tileFull: {fileID: 7473300793371829488, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  chevron: {fileID: 6758408746683831534, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  white: {fileID: -7392424704743923198, guid: 134d5e32d7810f644913a39e179356b5, type: 3}
+  stampRing: {fileID: 4206132682385342727, guid: 134d5e32d7810f644913a39e179356b5, type: 3}

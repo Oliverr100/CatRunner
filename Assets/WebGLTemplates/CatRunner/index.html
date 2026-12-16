@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Runner | {{{ PRODUCT_NAME }}}</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="cr-sky"></div>
+    <div id="cr-ground"></div>
+
+    <header id="cr-header">
+      <div id="cr-cat"></div>
+      <div id="cr-title">CAT RUNNER</div>
+    </header>
+
+    <main id="unity-container" class="unity-desktop">
+      <div id="cr-frame">
+        <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1"></canvas>
+
+        <div id="unity-loading-bar">
+          <div id="cr-load-title">CAT RUNNER</div>
+          <div id="cr-track">
+            <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+            <div id="cr-runner"></div>
+            <div class="cr-coin" style="left: 78%"></div>
+            <div class="cr-coin" style="left: 88%"></div>
+          </div>
+          <div id="cr-load-pct">LOADING... 0%</div>
+          <div id="cr-tip">tip: every 3 coins the critters get a little faster!</div>
+        </div>
+
+        <div id="unity-warning"> </div>
+      </div>
+
+      <footer id="unity-footer">
+        <div id="cr-keys">
+          <span class="k">A</span><span class="k">D</span><b>MOVE</b>
+          <span class="k">SPACE</span><b>JUMP</b>
+          <span class="k">ESC</span><b>PAUSE</b>
+        </div>
+        <button id="unity-fullscreen-button" type="button" title="Fullscreen"><i></i>FULLSCREEN</button>
+      </footer>
+      <div id="cr-credit">a game by Oliver Tong</div>
+    </main>
+
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        div.className = type == 'error' ? 'cr-error' : (type == 'warning' ? 'cr-warn' : 'cr-info');
+        warningBanner.appendChild(div);
+        if (type != 'error') {
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+        memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: unityShowBanner,
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+      }
+
+      var tips = [
+        "tip: every 3 coins the critters get a little faster!",
+        "tip: earn paw stamps at 5, 10, 20, 30 and 50 coins",
+        "tip: press ESC to pause - settings are in there too",
+        "tip: watch out for the gaps, cats can't swim!",
+        "tip: R restarts right away on the game over card"
+      ];
+      var tipIndex = 0;
+      var tipTimer = setInterval(function () {
+        tipIndex = (tipIndex + 1) % tips.length;
+        var el = document.querySelector("#cr-tip");
+        el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+        el.textContent = tips[tipIndex];
+      }, 2600);
+
+      document.querySelector("#unity-loading-bar").style.display = "flex";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          var p = Math.round(100 * progress);
+          document.querySelector("#unity-progress-bar-full").style.width = p + "%";
+          document.querySelector("#cr-runner").style.left = p + "%";
+          document.querySelector("#cr-load-pct").textContent = "LOADING... " + p + "%";
+        }).then((unityInstance) => {
+          clearInterval(tipTimer);
+          var bar = document.querySelector("#unity-loading-bar");
+          bar.classList.add("done");
+          setTimeout(function () { bar.style.display = "none"; }, 450);
+          document.querySelector("#unity-fullscreen-button").onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+          canvas.focus();
+        }).catch((message) => {
+          unityShowBanner(message, 'error');
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

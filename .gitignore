@@ -75,3 +75,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 Genomics GSLC - Oliver Tong.pdf
 /.vscode
+
+
+# Local backup copies made while polishing (kept on this computer only)
+/_Backup_*/

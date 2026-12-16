@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://oliverrr100.itch.io/cat-runner"><img src="https://github.com/Oliverr100/Oliverr100/raw/main/assets/card-cat-runner.webp" alt="Cat Runner gameplay: a pixel-art cat in a hat runs and jumps across platforms above the sea." width="100%"></a>
+  <a href="https://oliverrr100.itch.io/cat-runner"><img src="https://github.com/Oliverr100/Oliverr100/raw/main/assets/card-cat-runner.webp" alt="Cat Runner gameplay: a pixel-art cat in a hat runs and jumps across platforms above the sea, with the score, speed meter and best score at the top." width="100%"></a>
 </p>
 
 # Cat Runner
@@ -12,7 +12,10 @@ An addictive endless runner starring an adorable, hat-sporting cat. Keep running
 
 - **Run:** A and D, or the left and right arrows
 - **Jump:** Space
-- Grab coins for points. Touching an enemy or an obstacle, running into a wall or falling off the platforms ends the run. Your high score is saved.
+- **Start:** Enter or Space on the main menu
+- **Pause:** Esc or P (settings are in the pause menu)
+- **Retry:** R on the results card, or Esc for the main menu
+- Grab coins for points. Every 3 coins the world speeds up, and coin goals earn paw stamps (Kitten, Alley Cat, Top Cat, Cat Boss, Legend). Touching an enemy or an obstacle, running into a wall or falling off the platforms ends the run. Your high score is saved.
 
 ## How it works
 
@@ -20,15 +23,16 @@ An addictive endless runner starring an adorable, hat-sporting cat. Keep running
 - `Movement.cs` handles running, grounded jumps, wall checks and the four ways to lose: enemy, obstacle, wall and fall.
 - `EnemyMovement.cs` patrols platforms and turns around at edges, and `FlyingEnemyMovement.cs` drives the flying enemies.
 - `GameManager.cs` keeps the score and the saved high score, and makes the enemies faster every 3 coins.
-- The `Polish` folder adds game feel: camera shake through Cinemachine impulses, sound effects synthesised in code, score pops, floating text, scene fades and a slow-motion death.
+- `Scripts/Polish` adds game feel: camera shake through Cinemachine impulses, squash and stretch, particles, sound effects, score pops, floating text, scene fades, a moving sky and a slow-motion death.
+- `Scripts/Polish/Final` builds the final UI from code when a scene loads: a settings panel (music, sound, screen shake), a READY 3-2-1 countdown, a speed meter, paw stamps, a pause menu and an animated results card. **Tools > Polish > Final UI > Turn ON / Turn OFF** switches it, and the original UI is kept.
 
 ## Built with
 
-Unity 2022.3 LTS (2022.3.62f3), C#, Cinemachine, TextMesh Pro and the Nova UI framework.
+Unity 2022.3 LTS (2022.3.62f3), C#, Cinemachine, TextMesh Pro, the Nova UI framework (original UI) and a custom WebGL template.
 
 ## Open the project
 
-Clone the repo, add the folder in Unity Hub and open it with Unity 2022.3.62f3. A WebGL build is in the `WebGL_File` folder.
+Clone the repo, add the folder in Unity Hub and open it with Unity 2022.3.62f3. The newest build is on [itch.io](https://oliverrr100.itch.io/cat-runner); the `WebGL_File` folder holds an earlier build.
 
 ---
 

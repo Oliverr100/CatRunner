@@ -1,0 +1,38 @@
+CAT RUNNER - POLISH NOTES
+=========================
+
+FINAL UI PASS (16 Dec 2026)
+---------------------------
+Goal: bring the UI to the same level as Shape Survival while keeping the cute pixel look
+(CatUIFree kit, Jersey 15 font, cream / pink / tan panels). Game rules are unchanged:
+same speed, same coins, same difficulty steps (+0.25 every 3 coins, max x2.2).
+
+Switch:  Tools > Polish > Final UI > Turn ON / Turn OFF
+         (OFF = exactly the previous "new UI"; Use Old UI still brings back the original Nova UI)
+Backup:  _Backup_Before_FinalUI_2026-12-16 (scripts, both scenes, project settings)
+Setup:   Tools > Polish > Final UI > Setup   (imports CatRunnerUI2.png, fills Assets/Polish/Resources/CRFinalKit.asset)
+
+What was added (nothing is saved into the scenes - it is built from code when a scene loads):
+  Main menu   - SETTINGS button between PLAY and EXIT (EXIT stays hidden in the web build)
+              - BEST card with paw stamps: KITTEN 5, ALLEY CAT 10, TOP CAT 20, CAT BOSS 30, LEGEND 50 coins
+              - key caps row (ENTER play, A D move, SPACE jump, ESC pause), credit
+              - ENTER or SPACE starts the game
+  Start       - "READY?" 3-2-1-GO! (game frozen until GO) + controls card (both can be switched off)
+  HUD         - SPEED meter (one chevron per difficulty level) + "SPEED UP! / LEVEL n" banner, "MAX SPEED!"
+              - "NEXT: <stamp>" bar under the score, STAMP! banner when one is earned
+              - NEW BEST! chip under the BEST panel, pause button (top right)
+  Pause       - ESC / P / pause button, or automatically when the browser tab loses focus
+              - RESUME, RESTART, SETTINGS, MENU (the sleeping cat naps on the card)
+  Settings    - MUSIC and SOUND sliders (your own music tracks, only their volume), SCREEN SHAKE,
+                COUNTDOWN, CONTROLS HINT. Saved in PlayerPrefs (CR_*).
+  Game Over   - new animated card: score counts up, paw stamp lands, COINS / TIME / TOP SPEED / JUMPS tiles,
+                NEW BEST ribbon, compare line ("+2 over your old best!"), R = retry, ESC = menu
+  Web page    - Assets/WebGLTemplates/CatRunner: sky + grass page, running-cat loading bar, key caps, fullscreen
+
+Files: Assets/Scripts/Polish/Final/ (CRFinal, CRUI, CRGamePlus, CRMenuPlus, CRSettingsPanel, CRSlider,
+       CRAudioMix, CRFinalKit, Editor/CRFinalSetup), Assets/Polish/UI/CatRunnerUI2.png
+One line added to CatGameOverUI.Show (lets the new card take over when the layer is ON).
+
+Testing (editor only, in play mode): F6 = +1 coin, F8 = +3 coins (speed up), F9 = game over.
+Tools > Polish > Final UI > Test > Pretend best = 2 / Restore real best / Reset options.
+Web test: Tools > Polish > Final UI > WebGL Test Build (no browser) -> Builds/WebGL-Test (tested: 0 code errors).

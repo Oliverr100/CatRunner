@@ -1,0 +1,82 @@
+@font-face { font-family: "Jersey15"; src: url("jersey15.woff2") format("woff2"); }
+
+:root {
+  --brown: #6e4e40;
+  --dark: #4a3228;
+  --cream: #fff6f0;
+  --pinkline: #846960;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: linear-gradient(#49f0ff, #2eb9ff 60%, #2a9fe8);
+  font-family: "Jersey15", "Courier New", monospace; color: var(--brown); }
+
+/* drifting pixel sky + grass strip, the same art as the game */
+#cr-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  background: url("back.png") repeat-x; background-size: auto 100vh; image-rendering: pixelated;
+  animation: cr-drift 90s linear infinite; }
+@keyframes cr-drift { from { background-position: 0 0; } to { background-position: -160vh 0; } }
+#cr-ground { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; z-index: 0; pointer-events: none;
+  background: url("ground.png") repeat-x; background-size: 56px 168px; image-rendering: pixelated; }
+
+/* header */
+#cr-header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 0 6px; }
+#cr-cat { width: 72px; height: 72px; background: url("run.png") 0 0; background-size: 936px 72px; image-rendering: pixelated;
+  animation: cr-run 0.6s steps(7) infinite; }
+@keyframes cr-run { from { background-position: 0 0; } to { background-position: -504px 0; } }
+#cr-title { font-size: clamp(34px, 7vh, 72px); line-height: 1; color: var(--cream);
+  -webkit-text-stroke: 7px var(--brown); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dark); letter-spacing: 0.02em; }
+
+/* game frame: cream pixel card around the biggest 16:9 box that fits */
+#unity-container { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+#cr-frame { position: relative; width: min(94vw, calc((100vh - 210px) * 16 / 9)); aspect-ratio: 16 / 9;
+  border-style: solid; border-width: 18px 18px 24px 18px; border-image: url("panel6.png") 18 18 24 18 fill stretch;
+  image-rendering: pixelated; }
+#unity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #2eb9ff; }
+#unity-canvas:focus { outline: none; }
+
+/* loading screen (over the canvas) */
+#unity-loading-bar { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh;
+  background: linear-gradient(rgba(74, 50, 40, 0.28), rgba(74, 50, 40, 0.28)), url("back.png") center / cover; image-rendering: pixelated;
+  transition: opacity 0.45s ease; }
+#unity-loading-bar.done { opacity: 0; }
+#cr-load-title { font-size: clamp(40px, 11vh, 120px); line-height: 1; color: var(--cream);
+  -webkit-text-stroke: 9px var(--brown); paint-order: stroke fill; text-shadow: 0 7px 0 var(--dark); }
+#cr-track { position: relative; width: min(560px, 62%); height: 64px; margin-top: 4vh; }
+#unity-progress-bar-empty { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; border: 3px dashed rgba(255, 246, 240, 0.75); border-radius: 3px; overflow: hidden; }
+#unity-progress-bar-full { width: 0%; height: 100%; background: url("ground.png") repeat-x; background-size: 30px 90px; image-rendering: pixelated;
+  transition: width 0.2s ease; }
+#cr-runner { position: absolute; bottom: 18px; left: 0%; width: 60px; height: 60px; margin-left: -34px;
+  background: url("run.png") 0 0; background-size: 780px 60px; image-rendering: pixelated; animation: cr-run2 0.55s steps(7) infinite;
+  transition: left 0.2s ease; }
+@keyframes cr-run2 { from { background-position: 0 0; } to { background-position: -420px 0; } }
+.cr-coin { position: absolute; bottom: 40px; width: 26px; height: 26px; background: url("coin.png") center / contain no-repeat; image-rendering: pixelated;
+  animation: cr-bob 1.2s ease-in-out infinite; }
+.cr-coin + .cr-coin { animation-delay: -0.6s; }
+@keyframes cr-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+#cr-load-pct { font-size: clamp(22px, 5vh, 46px); color: var(--cream); -webkit-text-stroke: 5px var(--brown); paint-order: stroke fill; }
+#cr-tip { font-size: clamp(14px, 2.6vh, 26px); color: var(--cream); text-shadow: 0 2px 0 var(--dark); padding: 0 20px; text-align: center; }
+#cr-tip.show { animation: cr-tip 0.5s ease; }
+@keyframes cr-tip { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* engine messages */
+#unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); display: none; z-index: 5; }
+#unity-warning div { padding: 8px 14px; margin-bottom: 6px; font-size: 22px; color: var(--brown);
+  border-style: solid; border-width: 9px 9px 12px 9px; border-image: url("panel3.png") 9 9 12 9 fill stretch; image-rendering: pixelated; }
+
+/* footer: key caps + fullscreen */
+#unity-footer { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 10px; flex-wrap: wrap; }
+#cr-keys { display: flex; align-items: center; gap: 6px; }
+#cr-keys .k { display: inline-block; min-width: 40px; padding: 0 6px; text-align: center; font-size: 24px; line-height: 22px; color: var(--brown);
+  border-style: solid; border-width: 9px 9px 12px 9px; border-image: url("panel3.png") 9 9 12 9 fill stretch; image-rendering: pixelated; }
+#cr-keys b { font-weight: 400; font-size: 26px; color: var(--cream); -webkit-text-stroke: 4px var(--dark); paint-order: stroke fill; margin: 0 14px 0 4px; }
+#unity-fullscreen-button { display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; font-size: 26px; color: var(--brown);
+  padding: 0 8px; border-style: solid; border-width: 9px 9px 12px 9px; border-image: url("panel3_beige.png") 9 9 12 9 fill stretch;
+  background: none; image-rendering: pixelated; }
+#unity-fullscreen-button i { display: inline-block; width: 28px; height: 28px; background: url("full.png") center / contain no-repeat; image-rendering: pixelated; }
+#unity-fullscreen-button:hover { transform: translateY(-2px); }
+#cr-credit { margin-top: 6px; font-size: 20px; color: var(--cream); -webkit-text-stroke: 3px var(--dark); paint-order: stroke fill; }
+
+.unity-mobile #cr-frame { width: 100vw; border-width: 0; }
+.unity-mobile #unity-footer, .unity-mobile #cr-credit { display: none; }

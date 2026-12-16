@@ -40,6 +40,7 @@ public class CatGameOverUI : MonoBehaviour
 
     public void Show(int score, int best, bool newBest)
     {
+        if (CRFinal.TryShowResults(score, best, newBest)) return;   // FINAL UI: the new animated card takes over (Tools > Polish > Final UI)
         gameObject.SetActive(true);
         Hook();
         if (bestValue != null) bestValue.text = best.ToString();
