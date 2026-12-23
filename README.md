@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://oliverrr100.itch.io/cat-runner"><img src="https://github.com/Oliverr100/Oliverr100/raw/main/assets/card-cat-runner.webp" alt="Cat Runner gameplay: a pixel-art cat in a hat runs and jumps across platforms above the sea, with the score, speed meter and best score at the top." width="100%"></a>
+  <a href="https://oliverrr100.itch.io/cat-runner"><picture><source type="image/avif" srcset="https://github.com/Oliverr100/Oliverr100/raw/main/assets/card-cat-runner.avif"><img src="https://github.com/Oliverr100/Oliverr100/raw/main/assets/card-cat-runner.webp" alt="Cat Runner gameplay: a pixel-art cat in a hat jumps across platforms above the sea, collects coins, earns the Kitten paw stamp and ends on the results card." width="100%"></picture></a>
 </p>
 
 # Cat Runner
