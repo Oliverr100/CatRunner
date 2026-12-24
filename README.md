@@ -32,7 +32,7 @@ Unity 2022.3 LTS (2022.3.62f3), C#, Cinemachine, TextMesh Pro, the Nova UI frame
 
 ## Open the project
 
-Clone the repo, add the folder in Unity Hub and open it with Unity 2022.3.62f3. The newest build is on [itch.io](https://oliverrr100.itch.io/cat-runner); the `WebGL_File` folder holds an earlier build.
+Clone the repo, add the folder in Unity Hub and open it with Unity 2022.3.62f3. The newest build is on [itch.io](https://oliverrr100.itch.io/cat-runner).
 
 ---
 
