@@ -28,3 +28,13 @@ Font: "Jersey 15" by Sarah Cadigan-Fried, SIL Open Font License 1.1
       (Assets/Polish/UI/Fonts/OFL.txt), from Google Fonts.
 UI pieces in Assets/Polish/UI/CatRunnerUI.png: cut from the CatUIFree kit already in the project
 (Assets/CatUIFree); the panels are its buttons with the icon painted out so they can be stretched.
+
+Art packs used in the game
+--------------------------
+The cat:              "Christmas Cats", free pack (XmasCatFree), by ToffeeCraft - toffeecraft.itch.io/christmas-cats
+Zombie cats:          "Zombie Dead Cats", free demo, by ToffeeCraft - toffeecraft.itch.io/zombie-dead-cats
+Furniture and boxes:  "Cat Pack", free pack (CatPackFree), by ToffeeCraft - toffeecraft.itch.io/cat-pack
+UI kit:               "Cat User Interface", free pack (CatUIFree), by ToffeeCraft - toffeecraft.itch.io/cat-user-interface
+Ground tiles:         "Morning Adventures V2" by Spriteshift - spriteshift.itch.io/morning-adventures-tileset
+Sky:                  "Sunny Land" by Luis Zuno aka Ansimuz, CC0
+Flying enemy:         "Cute Flappy", free pack, by Gufiao Studios (Jovanny Rodriguez)

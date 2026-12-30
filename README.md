@@ -4,7 +4,7 @@
 
 # Cat Runner
 
-An addictive endless runner starring an adorable, hat-sporting cat. Keep running, stay on the platforms and chase the highest score, but the further you go, the faster the world moves. Made in Unity with C#.
+An addictive endless runner starring an adorable, hat-sporting cat. Keep running, stay on the platforms and chase the highest score, but the more coins you grab, the faster the enemies get. Made in Unity with C#.
 
 **[Play it in your browser on itch.io](https://oliverrr100.itch.io/cat-runner)**
 
@@ -15,11 +15,11 @@ An addictive endless runner starring an adorable, hat-sporting cat. Keep running
 - **Start:** Enter or Space on the main menu
 - **Pause:** Esc or P (settings are in the pause menu)
 - **Retry:** R on the results card, or Esc for the main menu
-- Grab coins for points. Every 3 coins the world speeds up, and coin goals earn paw stamps (Kitten, Alley Cat, Top Cat, Cat Boss, Legend). Touching an enemy or an obstacle, running into a wall or falling off the platforms ends the run. Your high score is saved.
+- Grab coins for points. Every 3 coins the enemies get faster, and coin goals earn paw stamps (Kitten, Alley Cat, Top Cat, Cat Boss, Legend). Touching an enemy or an obstacle, running into a wall or falling off the platforms ends the run. Your high score is saved.
 
 ## How it works
 
-- `LevelGenerator.cs` builds the level from chunks 20 units wide. It spawns new chunks ahead of the cat and removes the ones far behind, so the run never ends.
+- `LevelGenerator.cs` builds the level from chunks 45 units wide. It spawns new chunks ahead of the cat and removes the ones far behind, so the run never ends.
 - `Movement.cs` handles running, grounded jumps, wall checks and the four ways to lose: enemy, obstacle, wall and fall.
 - `EnemyMovement.cs` patrols platforms and turns around at edges, and `FlyingEnemyMovement.cs` drives the flying enemies.
 - `GameManager.cs` keeps the score and the saved high score, and makes the enemies faster every 3 coins.
@@ -28,7 +28,7 @@ An addictive endless runner starring an adorable, hat-sporting cat. Keep running
 
 ## Built with
 
-Unity 2022.3 LTS (2022.3.62f3), C#, Cinemachine, TextMesh Pro, the Nova UI framework (original UI) and a custom WebGL template.
+Unity 2022.3 LTS (2022.3.62f3), C#, Cinemachine, TextMesh Pro, the Nova UI framework (original UI) and a custom WebGL template. Art by ToffeeCraft (cats, furniture and UI), Spriteshift (ground tiles), Ansimuz (sky, CC0) and Gufiao Studios (flying enemy). Newer sound effects by Kenney (CC0), see `Assets/Polish/CREDITS.txt`.
 
 ## Open the project
 

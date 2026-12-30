@@ -78,7 +78,9 @@ public static class PolishInspector
         }
 
         // ---------------------------------------------------------------- cloud sprites available
-        foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/free-sky-with-clouds-background-pixel-art-set/Clouds" }))
+        const string cloudFolder = "Assets/free-sky-with-clouds-background-pixel-art-set/Clouds";   // optional pack, not in the repo
+        string[] cloudGuids = AssetDatabase.IsValidFolder(cloudFolder) ? AssetDatabase.FindAssets("t:Sprite", new[] { cloudFolder }) : new string[0];
+        foreach (string guid in cloudGuids)
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (path.Contains("__MACOSX")) continue;
